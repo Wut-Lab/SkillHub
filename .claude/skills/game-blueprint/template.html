@@ -36,7 +36,7 @@ details.done:hover,details.done:focus-within{opacity:.9}
 .body{padding:0 16px 16px;border-top:1px dashed var(--line);display:grid;gap:10px}
 .body>p{margin:12px 0 0}
 .spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:12px}
-.spec div{border:1px solid var(--line);border-radius:6px;padding:8px 10px;display:grid;gap:2px}
+.spec div{border:1px solid var(--line);border-radius:6px;padding:8px 10px;display:grid;gap:2px;align-content:start}
 .spec b{font:700 .75rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 label{display:flex;gap:8px;cursor:pointer;align-items:flex-start}
@@ -51,7 +51,13 @@ textarea{min-height:80px;resize:vertical;margin-top:4px}
 .card{padding:16px;display:grid;gap:10px}.card h2{font:700 1.15rem var(--disp);margin:0}.card p{margin:0}
 .hint{font-size:.88rem;color:var(--mute)}
 .items{display:grid;gap:10px}
-.item{border:2px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg);display:grid;gap:4px}
+.item{border:2px solid var(--line);border-radius:8px;background:var(--bg)}
+.item>summary{padding:10px 12px;display:block}.item .ib{padding:0 12px 10px;display:grid;gap:4px}
+/* Closed dropdowns: caret on collapsible entries, form and tab help */
+.item>summary h3::after,.fw>summary::after,.about>summary::after{content:"▾";margin-left:auto;color:var(--mute);transition:transform .2s}
+.item[open]>summary h3::after,.fw[open]>summary::after,.about[open]>summary::after{transform:rotate(180deg)}
+.fw{padding:0;display:block}.fw>summary{padding:14px 16px}.fw form{padding:0 16px 16px;display:grid;gap:10px}
+.about{border-width:1px;background:var(--bg)}.about>summary{padding:8px 12px;font-size:.88rem;color:var(--mute)}.about>p{padding:0 12px 10px}
 .item h3{margin:0;font:700 1rem var(--disp);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 .item p{margin:0;font-size:.92rem;white-space:pre-wrap}
 .tag{font:700 .72rem var(--body);letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:1px 8px;border:2px solid var(--line);color:var(--mute)}
@@ -73,7 +79,7 @@ textarea{min-height:80px;resize:vertical;margin-top:4px}
 .tag.s-built{background:var(--ok);border-color:var(--ok);color:#fff}.tag.s-in-progress{border-color:var(--accent2);color:var(--fg)}
 .form .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
 @media (max-width:480px){.why{display:none}.cnt{margin-left:auto}}
-@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media (prefers-reduced-motion:reduce){.bar i,summary::after,summary h3::after{transition:none}}
 </style>
 <main>
 <header><h1>{{GAME}} Blueprint</h1>
@@ -90,13 +96,15 @@ textarea{min-height:80px;resize:vertical;margin-top:4px}
 
 <details data-id="overview"><summary><span class="n">1</span><span class="t">Game Overview</span><span class="why">what this game is</span></summary>
 <div class="body">
-<div class="spec"><div><b>Genre</b><span>{{GENRE}}</span></div><div><b>Theme</b><span>{{THEME}}</span></div><div><b>Core loop</b><span>{{CORE_LOOP}}</span></div></div>
+<div class="spec"><div><b>Genre</b><span>{{GENRE}}</span></div><div><b>Theme</b><span>{{THEME}}</span></div><div><b>Core loop</b><span>{{CORE_LOOP}}</span></div><div><b>Engine</b><span>{{ENGINE}}</span></div><div><b>Platforms</b><span>{{PLATFORMS}}</span></div></div>
 <ul>
 <li><label><input type="checkbox" checked><span>Genre locked in</span></label></li>
 <li><label><input type="checkbox" checked><span>Theme locked in: look, mood and setting</span></label></li>
 <li><label><input type="checkbox" checked><span>Core loop locked in</span></label></li>
+<li><label><input type="checkbox" checked><span>Engine locked in: browser or game engine</span></label></li>
+<li><label><input type="checkbox" checked><span>Platforms locked in: desktop, mobile and screen orientation</span></label></li>
 </ul><div class="bar"><i></i></div>
-<div class="notes"><label for="n-overview">Notes for Claude <span class="st"></span></label><textarea id="n-overview" placeholder="Anything to change about the genre, theme or core loop…"></textarea></div></div></details>
+<div class="notes"><label for="n-overview">Notes for Claude <span class="st"></span></label><textarea id="n-overview" placeholder="Anything to change about the genre, theme, core loop, engine or platforms…"></textarea></div></div></details>
 
 <details data-id="features"><summary><span class="n">2</span><span class="t">Key Features</span><span class="why">what makes it this game</span></summary>
 <div class="body"><p>The three features that set this game apart. Each one is built on top of the core loop.</p>
@@ -129,11 +137,11 @@ textarea{min-height:80px;resize:vertical;margin-top:4px}
 
 <template id="tab-tpl">
 <div class="card"><h2 class="tab-h"></h2><p class="hint tab-d"></p>
-<p class="hint">This is a placeholder tab. Ask Claude to rename it, change what it tracks (characters, enemies, levels, items…), its groups, filters, sort options or form fields. More tabs can be added the same way. Entries you add here are saved, and Claude reads them before coding.</p>
+<details class="about"><summary>About this tab</summary><p class="hint">This is a placeholder tab. Ask Claude to rename it, change what it tracks (characters, enemies, levels, items…), its groups, filters, sort options or form fields. More tabs can be added the same way. Entries you add here are saved, and Claude reads them before coding.</p></details>
 <div class="tools"></div><div class="shown"><span class="cnt2"></span><button type="button" class="clr" hidden>Clear filters</button></div>
 <div class="items"><p class="hint">Loading…</p></div></div>
-<form class="card form"><h2 class="form-h">Add an entry</h2><div class="grid"></div>
-<div class="row"><button type="submit" class="btn primary save">Add entry</button><button type="button" class="btn cancel" hidden>Cancel</button><span class="st fst"></span></div></form>
+<details class="card form fw"><summary><h2 class="form-h">Add an entry</h2></summary><form><div class="grid"></div>
+<div class="row"><button type="submit" class="btn primary save">Add entry</button><button type="button" class="btn cancel" hidden>Cancel</button><span class="st fst"></span></div></form></details>
 </template>
 
 <script>
@@ -188,20 +196,20 @@ const key='bp-f-'+pane.dataset.coll;let F={};try{F=JSON.parse(localStorage.getIt
 const q=mk('input',{type:'search',className:'q',placeholder:'Search names and notes…',value:F.q||''});q.setAttribute('aria-label','Search');tools.append(q);
 const sels={};for(const f of sc.fields.filter(f=>f.filter)){const s=mk('select');s.setAttribute('aria-label','Filter by '+f.l);s.append(mk('option',{value:'',textContent:'All '+(f.pl||f.l.toLowerCase()+'s')}),...f.opts.map(o=>mk('option',{value:o,textContent:o})));s.value=F[f.k]||'';sels[f.k]=s;tools.append(s)}
 const so=mk('select');so.setAttribute('aria-label','Sort');so.append(...Object.entries(sc.sorts).map(([k,l])=>mk('option',{value:k,textContent:'Sort: '+l})));so.value=F.sort||'title';tools.append(so);
-let rows=[],editing=null,db=null;
+let rows=[],editing=null,db=null;const openIds=new Set(),fw=form.closest('details');
 const persist=()=>{F={q:q.value,sort:so.value};for(const k in sels)F[k]=sels[k].value;try{localStorage.setItem(key,JSON.stringify(F))}catch(e){}};
 [q,so,...Object.values(sels)].forEach(e=>e.addEventListener('input',()=>{persist();render()}));
 clr.onclick=()=>{q.value='';for(const k in sels)sels[k].value='';persist();render()};
 const reset=()=>{editing=null;form.reset();pane.querySelector('.form-h').textContent='Add an entry';save.textContent='Add entry';cancel.hidden=true};
 cancel.onclick=reset;
-const card=r=>{const el=mk('div',{className:'item'});const h=mk('h3',{},[r.title||'Untitled']);
-for(const f of sc.fields)if(f.filter&&f.k!==sc.group&&r[f.k])h.append(mk('span',{className:'tag s-'+slug(r[f.k]),textContent:r[f.k]}));el.append(h);
+const card=r=>{const el=mk('details',{className:'item',open:openIds.has(r.id)});el.ontoggle=()=>el.open?openIds.add(r.id):openIds.delete(r.id);const h=mk('h3',{},[r.title||'Untitled']);
+for(const f of sc.fields)if(f.filter&&f.k!==sc.group&&r[f.k])h.append(mk('span',{className:'tag s-'+slug(r[f.k]),textContent:r[f.k]}));el.append(mk('summary',{},[h]));const ib=mk('div',{className:'ib'});el.append(ib);
 const stats=sc.fields.filter(f=>(f.num||f.short)&&r[f.k]!==undefined&&r[f.k]!=='');
-if(stats.length)el.append(mk('div',{className:'stats'},stats.map(f=>mk('span',{},[mk('b',{textContent:(f.short||f.l)+' '}),String(r[f.k])]))));
-if(r.details)el.append(mk('p',{textContent:r.details}));
-if(db){const e=mk('button',{type:'button',className:'btn',textContent:'Edit'});e.onclick=()=>{editing=r.id;for(const f of form.elements)if(f.name)f.value=r[f.name]??(f.tagName==='SELECT'?f.options[0].value:'');pane.querySelector('.form-h').textContent='Edit: '+r.title;save.textContent='Save changes';cancel.hidden=false;form.scrollIntoView({behavior:'smooth'})};
+if(stats.length)ib.append(mk('div',{className:'stats'},stats.map(f=>mk('span',{},[mk('b',{textContent:(f.short||f.l)+' '}),String(r[f.k])]))));
+if(r.details)ib.append(mk('p',{textContent:r.details}));
+if(db){const e=mk('button',{type:'button',className:'btn',textContent:'Edit'});e.onclick=()=>{editing=r.id;for(const f of form.elements)if(f.name)f.value=r[f.name]??(f.tagName==='SELECT'?f.options[0].value:'');pane.querySelector('.form-h').textContent='Edit: '+r.title;save.textContent='Save changes';cancel.hidden=false;fw.open=true;fw.scrollIntoView({behavior:'smooth'})};
 const x=mk('button',{type:'button',className:'btn',textContent:'Delete'});x.onclick=async()=>{if(!confirm(`Delete “${r.title}”?`))return;try{await db.collection(pane.dataset.coll).doc(r.id).delete()}catch(err){alert('Not deleted: '+(err.message||'no write access'))}};
-el.append(mk('div',{className:'acts'},[e,x]))}return el};
+ib.append(mk('div',{className:'acts'},[e,x]))}return el};
 const render=()=>{list.innerHTML='';const active=q.value||Object.values(sels).some(s=>s.value);clr.hidden=!active;
 if(!rows.length){cnt.textContent='';list.append(mk('p',{className:'hint',textContent:db?'Nothing here yet. Add the first entry below.':'Entries need saving, which isn\'t available in this view.'}));return}
 const s=q.value.trim().toLowerCase(),sk=so.value,isNum=sk==='added'||sc.fields.find(f=>f.k===sk)?.num;
@@ -213,7 +221,7 @@ const gf=sc.fields.find(f=>f.k===sc.group),order=[...gf.opts,''];
 for(const g of order){const items=shown.filter(r=>g?r[sc.group]===g:!gf.opts.includes(r[sc.group]));if(!items.length)continue;
 list.append(mk('h3',{className:'grp'},[mk('span',{textContent:g||'Other'}),mk('span',{textContent:items.length})]),...items.map(card))}};
 dbP.then(d=>{db=d;
-if(!db){form.hidden=true;render();return}
+if(!db){fw.hidden=true;render();return}
 form.onsubmit=async ev=>{ev.preventDefault();const data=Object.fromEntries([...form.elements].filter(f=>f.name).map(f=>[f.name,f.type==='number'&&f.value!==''?+f.value:f.value.trim()]));st.textContent='Saving…';
 try{const c=db.collection(pane.dataset.coll);if(editing){const old=rows.find(r=>r.id===editing);await c.doc(editing).set({...data,added:old?.added??Date.now()})}else await c.add({...data,added:Date.now()});st.textContent='Saved';reset()}catch(err){st.textContent='Not saved: '+(err.message||'no write access')}};
 db.collection(pane.dataset.coll).onSnapshot(s=>{rows=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{list.innerHTML='<p class="hint">Couldn\'t load entries.</p>'});

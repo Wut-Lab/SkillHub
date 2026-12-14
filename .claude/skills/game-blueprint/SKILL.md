@@ -19,8 +19,10 @@ Never build before the interview. Ask these together in one message (use AskUser
    If the user skips it: use the game's current theme (look in the game's repo or an existing artifact for its colors, fonts and art style). If there is no game yet, pick one that fits the genre and say which.
 4. **Core loop**: what the player does over and over, in one sentence (e.g. "plant, water, sleep, harvest, sell").
 5. **Three key features**: what makes this game itself. If the user offers fewer, propose the rest and mark them as suggestions.
+6. **Engine**: "Is this going to run in a browser, or use a game engine? If it is going to use a game engine, which one?"
+7. **Platforms**: desktop, mobile or both. If mobile, which orientation: portrait, landscape or either.
 
-Then show a short summary (name, genre, theme, loop, 3 features, the First Playable list from step 2) and build once the user confirms or says go.
+Then show a short summary (name, genre, theme, loop, engine, platforms, 3 features, the First Playable list from step 2) and build once the user confirms or says go.
 
 ## 2. Fill the template
 
@@ -29,10 +31,10 @@ Copy `template.html` to the scratchpad as `<game-slug>-blueprint.html` and repla
 | Placeholder | Fill with |
 |---|---|
 | `{{GAME}}` | Game name (appears in `<title>` and `<h1>`) |
-| `{{GENRE}}`, `{{THEME}}`, `{{CORE_LOOP}}` | Interview answers, one short line each |
+| `{{GENRE}}`, `{{THEME}}`, `{{CORE_LOOP}}`, `{{ENGINE}}`, `{{PLATFORMS}}` | Interview answers, one short line each (Engine: "Browser" or the engine's name; Platforms: e.g. "Desktop and mobile (either orientation)") |
 | `{{FEATURE_1..3}}` | The three key features, each one line, concrete and buildable |
 | `{{PLAY_START}}` | How the game starts (title screen / "Press to start") |
-| `{{PLAY_CONTROLS}}` | The game's actual controls doing the core action |
+| `{{PLAY_CONTROLS}}` | The game's actual controls doing the core action, for every platform from the interview (touch controls and the chosen orientation(s) when mobile) |
 | `{{PLAY_LOOP}}` | The core loop running at least once: act → result → act again, in this game's terms |
 | `{{PLAY_END}}` | A simple win or lose condition for this game |
 | `{{PLAY_HUD}}` | The one readout that shows progress (score, timer, health, turn, day…) |
@@ -47,7 +49,8 @@ The First Playable card must describe the **smallest** game someone can start, p
 
 **Fixed rules (don't change unless a lesson says so):**
 - Build Log cards start collapsed (no `open` attribute).
-- Interview answers start ticked: the Game Overview boxes (Genre, Theme, Core loop) ship with `checked` in the template, since the user already answered them. Remove `checked` from any box whose question the user didn't answer (e.g. you picked the theme for them). Ticked boxes stay editable: the user can untick them, and saved checks override the defaults.
+- Anything that can be a closed dropdown is built that way (`<details>` without `open`): lists, info-heavy objects, tab entries, long specs, help text, forms. The summary line shows the name; details open on tap. Tab entries keep their open state across live updates.
+- Interview answers start ticked: the Game Overview boxes (Genre, Theme, Core loop, Engine, Platforms) ship with `checked` in the template, since the user already answered them. Remove `checked` from any box whose question the user didn't answer (e.g. you picked the theme for them). Ticked boxes stay editable: the user can untick them, and saved checks override the defaults.
 - A card whose boxes are all ticked turns gray but stays readable and clickable (`details.done`).
 - Card order: 1 Game Overview, 2 Key Features, 3 First Playable. New cards are added later, numbered 4, 5…, by request, from notes, or automatically (Expanding the Game, see section 4).
 - Exactly three other tabs, **Tab 1**, **Tab 2** and **Tab 3**, start empty as placeholders: search, group headers, filters, sort, counts and an add/edit form, all driven by the `SCHEMA` object in the script (`tab1`–`tab3` use the generic `PLACEHOLDER` schema).
